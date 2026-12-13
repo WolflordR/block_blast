@@ -1,10 +1,26 @@
 # Block Blast Solver
 
-一個用 Pygame 製作的 Block Blast 輔助工具。可手動輸入 8×8 棋盤與三個方塊，也能從手機遊戲截圖嘗試辨識棋盤和方塊，接著逐步預覽放置順序。
+A Pygame helper for Block Blast. Enter an 8×8 board and three pieces manually, or import a phone screenshot to detect them automatically. The solver then shows a placement sequence one step at a time.
 
-## 本機執行
+## Screenshots
 
-需要 Python 3.11 以上。於專案目錄執行：
+The screenshots below show an imported game board and the three suggested placements in order.
+
+**Step 1:** Place the first piece (blue preview).
+
+![First suggested placement after importing a game screenshot](docs/images/step-1.png)
+
+**Step 2:** Move to the second piece (black preview).
+
+![Second suggested placement](docs/images/step-2.png)
+
+**Step 3:** Move to the third piece (green preview).
+
+![Third suggested placement](docs/images/step-3.png)
+
+## Run locally
+
+Requires Python 3.11 or newer. From the project directory, run:
 
 ```bash
 python3 -m venv venv
@@ -13,30 +29,30 @@ python -m pip install pygame numpy
 python main.py
 ```
 
-Windows 的虛擬環境啟用指令是 `venv\Scripts\activate`。
+On Windows, activate the virtual environment with `venv\Scripts\activate` instead.
 
-## 使用方式
+## How to use
 
-1. 點選左側 8×8 棋盤的格子，標示目前已被佔用的位置。
-2. 點選中間三組 5×5 格子，輸入這一輪的三個方塊。每組方塊的格子可以再次點選取消。
-3. 按 **SOLVE** 計算放置順序。棋盤上會用顏色標出目前步驟的方塊，底部文字會顯示方塊編號與放置位置。
-4. 按 **NEXT**、**PREV** 查看後續或先前步驟。位置以左上角為基準，行與列從 1 開始計數。
+1. Click cells in the 8×8 board on the left to mark occupied spaces.
+2. Click cells in the three 5×5 grids in the middle to enter the available pieces. Click a cell again to clear it.
+3. Click **SOLVE** to calculate a placement sequence. The highlighted cells show the current piece, and the status text at the bottom identifies its position.
+4. Use **NEXT** and **PREV** to move through the steps. Row and column numbers start at 1, and each position refers to the piece's top-left corner.
 
-也可以把手機截圖拖進視窗，讓程式嘗試填入棋盤與三個方塊。在 macOS 上可按 **IMPORT** 選擇圖片。右側會顯示截圖與辨識範圍；辨識結果請先核對，必要時直接點選格子修正。截圖辨識依賴遊戲畫面的相對位置及顏色，版面不同時可能不準確。
+You can also drag a phone screenshot into the window to fill in the board and pieces. On macOS, **IMPORT** opens a file picker. The screenshot and detected regions appear on the right. Check the detected cells and correct them by clicking the grids if needed. Detection relies on the game's layout and colors, so it may be inaccurate with a different screenshot layout.
 
-| 按鍵 | 功能 |
+| Key | Action |
 | --- | --- |
-| `Space` | 計算解法，與 SOLVE 相同 |
-| `N` / `B` | 下一步 / 上一步 |
-| `I` | 匯入圖片；原生檔案選擇器目前僅支援 macOS |
-| `R` | 清空棋盤與三個方塊 |
-| `S` | 清除已填滿的行與列 |
+| `Space` | Solve the current board, like **SOLVE** |
+| `N` / `B` | Show the next / previous step |
+| `I` | Import an image; the native file picker currently works on macOS only |
+| `R` | Clear the board and all three pieces |
+| `S` | Clear completed rows and columns |
 
-若沒有可行的放置順序，底部會顯示 `No valid placement order found.`。請檢查棋盤與方塊輸入是否正確。
+If no placement sequence works, the status text displays `No valid placement order found.` Check the board and piece inputs before trying again.
 
-## 專案檔案
+## Project files
 
-- `main.py`：Pygame 視窗、操作與步驟預覽。
-- `solver.py`：搜尋三個方塊的可行放置順序，並處理行列消除。
-- `screenshot_detector.py`：從截圖辨識棋盤與方塊。
-- `.github/workflows/static.yml`：推送到 `main` 時，使用 Pygbag 建置並部署 GitHub Pages。
+- `main.py`: Pygame interface, controls, and step previews.
+- `solver.py`: Placement search and row/column clearing.
+- `screenshot_detector.py`: Board and piece detection from screenshots.
+- `.github/workflows/static.yml`: Pygbag build and GitHub Pages deployment on pushes to `main`.
